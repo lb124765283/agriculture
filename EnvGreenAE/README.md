@@ -1,87 +1,87 @@
-# SHARD - 温室数据异常检测
+# EnvGreenAE - Greenhouse Anomaly Detection
 
-基于 Transformer + TCN 混合架构的时间序列异常检测框架。
+A time series anomaly detection framework based on a Transformer + TCN hybrid architecture.
 
-## 功能特性
+## Features
 
-- **EnvGreenAE 模型**: Transformer 编码器 + TCN 解码器的自编码器架构
-- **温室数据集**: 预处理的温室环境监测数据
-- **通用数据转换器**: 支持多种数据格式和预处理策略
-- **完整训练流程**: 包含噪声注入、模型训练、评估和可视化
+- **EnvGreenAE Model**: Autoencoder with Transformer encoder and TCN decoder
+- **Greenhouse Dataset**: Preprocessed greenhouse environmental monitoring data
+- **Universal Data Converter**: Supports multiple data formats and preprocessing strategies
+- **Complete Training Pipeline**: Includes noise injection, model training, evaluation, and visualization
 
-## 快速开始
+## Quick Start
 
-### 安装
+### Installation
 
 ```bash
 pip install -e .
 ```
 
-或直接安装依赖:
+Or install dependencies directly:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 训练模型
+### Train the Model
 
 ```bash
 python scripts/train.py --epochs 15 --plot_dir result/plots
 ```
 
-参数说明:
-- `--window_len`: 滑窗长度 (默认: 64)
-- `--batch_size`: 训练批大小 (默认: 512)
-- `--hidden_dim`: 隐藏层维度 (默认: 32)
-- `--epochs`: 训练轮数 (默认: 100)
-- `--lr`: 学习率 (默认: 0.001)
-- `--threshold`: 异常阈值 (默认: 0.12)
-- `--plot_dir`: 可视化图片保存目录
+Arguments:
+- `--window_len`: Sliding window length (default: 64)
+- `--batch_size`: Training batch size (default: 512)
+- `--hidden_dim`: Hidden layer dimension (default: 32)
+- `--epochs`: Number of training epochs (default: 100)
+- `--lr`: Learning rate (default: 0.001)
+- `--threshold`: Anomaly threshold (default: 0.12)
+- `--plot_dir`: Directory to save visualization plots
 
-## 项目结构
+## Project Structure
 
 ```
-shard/
-├── shard/
+EnvGreenAE/
+├── src/
 │   ├── models/
 │   │   ├── layers.py          # TCN, Attention, PositionalEncoding
-│   │   └── env_green_ae.py    # EnvGreenAE 核心模型
+│   │   └── env_green_ae.py    # EnvGreenAE core model
 │   ├── data/
-│   │   ├── converter.py       # 通用数据格式转换器
-│   │   ├── dataset.py         # 温室数据加载接口
-│   │   └── greenhouse_data/   # 预处理数据 (.npy)
+│   │   ├── converter.py       # Universal data format converter
+│   │   ├── dataset.py         # Greenhouse data loading interface
+│   │   └── greenhouse_data/   # Preprocessed data (.npy)
 │   └── utils/
-│       ├── metrics.py         # 异常分数、阈值、评估
-│       ├── predict.py         # 批量推理
-│       └── visualization.py   # 结果可视化
+│       ├── metrics.py         # Anomaly scores, thresholds, evaluation
+│       ├── predict.py         # Batch inference
+│       └── visualization.py   # Result visualization
 └── scripts/
-    └── train.py               # 训练入口脚本
+    └── train.py               # Training entry script
 ```
 
-## 模型架构
+## Model Architecture
 
-**EnvGreenAE** 采用编码器-解码器结构:
+**EnvGreenAE** adopts an encoder-decoder structure:
 
-- **编码器**: Transformer Encoder (多头注意力)
-- **解码器**: TCN (时间卷积网络) 
-- **特点**: 位置编码、残差连接、权重归一化
+- **Encoder**: Transformer Encoder (multi-head self-attention)
+- **Decoder**: TCN (Temporal Convolutional Network) with multi-scale dilated convolutions
+- **Key components**: Positional encoding, residual connections, weight normalization
 
-## 训练策略
+## Training Strategy
 
-- **噪声注入**: 训练时动态注入随机区间高斯噪声(放大3倍)
-- **优化器**: Adam
-- **损失函数**: MSE (均方误差)
+- **Noise injection**: Dynamic Gaussian noise injected over random intervals during training (3x amplification)
+- **Optimizer**: Adam
+- **Loss function**: MSE (Mean Squared Error)
 
-## 评估指标
+## Evaluation Metrics
 
-- Accuracy: 准确率
-- Precision: 精确率
-- Recall: 召回率
-- F1 Score: F1分数
+- Accuracy
+- Precision
+- Recall
+- F1 Score
 
-## 可视化
+## Visualization
 
-训练完成后自动生成每个特征维度的对比图:
-- 真实值 vs 预测值
-- 异常分数曲线
-- 真实标签 vs 预测标签
+After training, comparison plots are automatically generated for each feature dimension:
+- Ground truth vs. predicted values
+- Anomaly score curves
+- Ground truth labels vs. predicted labels
